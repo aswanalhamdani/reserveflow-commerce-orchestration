@@ -4,6 +4,8 @@
 
 An independent, AI-assisted engineering demonstration for Aswan Alhamdani's portfolio. It models a reservation sale as one order with a configurable deposit (50% default), an exclusive resource allocation, calendar synchronization, a remaining balance, and explicit exception recovery. All people, resources and amounts are fictional; it never connects to a merchant, payment gateway or booking provider.
 
+[Reservation and payment design notes](https://aswanalhamdani.com/leadership#clients) describe the business problem behind keeping a booking, its deposit and the remaining balance together. ReserveFlow uses fictional data.
+
 ### Try it
 Open `index.html` in Chromium or another modern browser. In Dreamweaver open the folder as a local site; HTML, CSS and JavaScript are separate editable files. No bundler, account, database or network is needed.
 
