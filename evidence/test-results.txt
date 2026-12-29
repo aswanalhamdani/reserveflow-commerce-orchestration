@@ -1,0 +1,72 @@
+
+> reserveflow-commerce-orchestration@1.0.0 coverage
+> node --test --experimental-test-coverage --test-coverage-include=engine.js tests/engine.test.cjs
+
+✔ integer deposit is half of contract total (4.381445ms)
+✔ half cent rounds deterministically upward (0.376606ms)
+✔ configurable deposit percentage (0.184547ms)
+✔ reject invalid totals, dates, basis points (0.873562ms)
+✔ draft is not inventory lock (0.189185ms)
+✔ invoice starts exact 48-hour timeout (0.681664ms)
+✔ deposit creates one hold but not confirmation (0.608825ms)
+✔ calendar success completes booking and adds one event (0.383807ms)
+✔ balance cannot be invoiced before confirmation (0.490286ms)
+✔ balance clearing matches original order (8.44417ms)
+✔ balance capture before invoice rejected (0.869286ms)
+✔ failed deposit leaves money and booking untouched (0.258989ms)
+✔ failed balance leaves outstanding unchanged (0.611849ms)
+✔ overlap with confirmed booking routes second deposit to refund review (1.181736ms)
+✔ pending calendar booking also holds capacity (0.466992ms)
+✔ adjacent half-open windows do not conflict (0.579081ms)
+✔ other resources permit identical window (0.470467ms)
+✔ calendar failure persists reviewable retry (0.755546ms)
+✔ repeat calendar success cannot insert duplicate calendar record (0.664208ms)
+✔ exact event replay does not duplicate capture (0.455345ms)
+✔ same event ID with changed payload rejected (0.415895ms)
+✔ new event ID cannot capture same deposit twice (0.295445ms)
+✔ invalid operation leaves original state unchanged (0.384107ms)
+✔ expiry before deadline not applied (0.422335ms)
+✔ expiry at deadline releases awaiting invoice (0.335113ms)
+✔ late capture explicitly recorded and marked refund due (0.71854ms)
+✔ late settlement after cancellation never reactivates order (0.308975ms)
+✔ unpaid draft cancellation has no payment (0.184817ms)
+✔ confirmed cancellation queues one calendar removal and refund (0.819571ms)
+✔ cancelled reservation cannot re-confirm via old calendar event (0.360112ms)
+✔ cancellation frees capacity independent of calendar cleanup (6.418375ms)
+✔ refund only against actual capture and cannot duplicate (0.925701ms)
+✔ fully paid cancel refunds entire captured amount (0.594443ms)
+✔ 100% deposit has no separate balance invoice (0.289475ms)
+✔ unknown booking/event types rejected (0.199851ms)
+✔ duplicate booking identity is rejected (0.110947ms)
+✔ refund disallowed for live booking (0.177687ms)
+✔ dashboard ledger sums exact signed cents (2.240708ms)
+✔ scenario presets all load, independent transactions (1.539784ms)
+✔ advance clock refuses invalid duration (0.232569ms)
+✔ capture rejects supplied mismatched cents (0.146049ms)
+✔ exact calendar replay does not duplicate calendar item (0.51201ms)
+✔ scenario retry shows exception and retains booking hold (0.29942ms)
+✔ report excludes ended bookings from outstanding customer balance (0.93749ms)
+✔ property-name event IDs still deduplicate correctly (0.183196ms)
+✔ invoice expiry truncates at booking start (0.172018ms)
+✔ calendar-pending reservation expires at scheduled start, releases hold and flags captured deposit (0.260702ms)
+✔ calendar retry one hour before scheduled start still confirms (0.245739ms)
+✔ late calendar success cannot resurrect the reservation after its end (0.556706ms)
+✔ clock expiry does not cancel already confirmed bookings (0.216295ms)
+✔ pending calendar timeout scenario exposes refund review without calendar retry (0.231248ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.350849
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ engine.js | 100.00 |    90.55 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |    90.55 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

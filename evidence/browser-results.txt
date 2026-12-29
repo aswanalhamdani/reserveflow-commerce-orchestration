@@ -1,0 +1,4 @@
+Split-source test:
+PASS: desktop + 390/320px mobile; full deposit-to-balance lifecycle; decline; retry; duplicate replay; calendar allocation and removal; conflict, late-capture refund, and calendar timeout / refund; custom amount / percentage; escaped markup; search; keyboard dismissal; JSON and CSV export; zero external requests or page/console errors.
+Standalone HTML test:
+PASS: desktop + 390/320px mobile; full deposit-to-balance lifecycle; decline; retry; duplicate replay; calendar allocation and removal; conflict, late-capture refund, and calendar timeout / refund; custom amount / percentage; escaped markup; search; keyboard dismissal; JSON and CSV export; zero external requests or page/console errors.
