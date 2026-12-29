@@ -1,5 +1,6 @@
 # ReserveFlow
 ## Reservation and payment orchestration workbench
+[Launch the live interactive demo](https://aswanalhamdani.github.io/reserveflow-commerce-orchestration/)
 
 An independent, AI-assisted engineering demonstration for Aswan Alhamdani's portfolio. It models a reservation sale as one order with a configurable deposit (50% default), an exclusive resource allocation, calendar synchronization, a remaining balance, and explicit exception recovery. All people, resources and amounts are fictional; it never connects to a merchant, payment gateway or booking provider.
 
@@ -19,7 +20,7 @@ You can create your own fictional reservation. A virtual UTC clock permits repea
 - 100.00% engine line coverage, 90.55% branch coverage, 100.00% function coverage.
 - Desktop and 390px/320px mobile Chromium UI checks, including payment decline, duplicate replay, failed calendar retry, unpaid and calendar-pending expiry, conflict, signed refund CSV and both exports.
 - No external HTTP requests or browser console/page errors during the local integration tests.
-- CI configuration is included as a release candidate. Remote CI has not been executed.
+- Hosted CI passed on Node.js 22 and 24 and Chromium: [verified GitHub Actions run](https://github.com/aswanalhamdani/reserveflow-commerce-orchestration/actions/runs/52433420920).
 
 ```sh
 npm test
