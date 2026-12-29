@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<title>ReserveFlow — Commerce operations workbench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><span class="mark" aria-hidden="true">R<span>F</span></span><div>ReserveFlow<small>COMMERCE ENGINEERING</small></div></div>
+ <nav aria-label="Workbench navigation">
+ <button class="nav active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+ <button class="nav" data-view="bookings"><span class="nav-icon">▤</span> Reservations <em id="nav-count">5</em></button>
+ <button class="nav" data-view="calendar"><span class="nav-icon">▧</span> Availability</button>
+ <button class="nav" data-view="payments"><span class="nav-icon">⇄</span> Payment ledger</button>
+ <button class="nav" data-view="audit"><span class="nav-icon">≡</span> Event audit</button>
+ </nav>
+ <div class="side-divider"></div><div class="side-note"><span class="dot"></span><span>Local sandbox<small>No live transactions</small></span></div>
+ <div class="side-bottom"><span>Independent portfolio project</span><strong>Aswan Alhamdani</strong></div>
+</aside>
+<main>
+<header class="topbar"><div><p class="breadcrumb">Engineering portfolio <span>/</span> Operations workbench</p><h1>Reservation &amp; payment orchestration</h1></div><div class="top-actions"><button id="new-booking" class="btn primary">+ New reservation</button><button id="export-json" class="btn ghost">Export evidence ↓</button></div></header>
+<div class="banner"><div class="banner-copy"><p class="eyebrow"><span class="pulse"></span> SIMULATED COMMERCE ENVIRONMENT</p><h2>One reservation.<br><span>One connected order.</span></h2><p>Exercise deposits, resource allocation, calendar synchronization, balance settlement and exception recovery.</p></div><div class="banner-meta"><div class="clock"><span>Virtual clock · UTC</span><strong id="clock"></strong></div><div class="clock-actions"><button id="advance24">+24 hours</button><button id="advance48">+48 hours</button></div><p>Advance the clock to test invoice or calendar expiry.</p></div></div>
+<section class="scenario-panel" aria-label="Scenario selector"><div><h2>Scenario lab</h2><p>Load a fictional workflow and operate its actual state machine.</p></div><div class="scenario-controls"><label for="scenario">Simulation</label><select id="scenario"><option value="overview">Operations overview</option><option value="happy">New reservation — complete lifecycle</option><option value="conflict">Competing reservation — prevent overlap</option><option value="retry">Calendar failure — retry safely</option><option value="late">Expired invoice — late deposit</option><option value="calendar_timeout">Calendar timeout — refund review</option></select><button id="load-scenario" class="btn secondary">Load / reset</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"><span class="dot"></span><span id="notice-text">Ready. Select a reservation or choose a scenario.</span></div>
+<section id="view-overview" class="view">
+ <div class="metrics" id="metrics"></div>
+ <div class="section-head"><div><p class="eyebrow ink">OPERATIONS CONTROL</p><h2>Reservation queue</h2></div><button data-go="bookings" class="text-btn">All reservations →</button></div>
+ <div class="overview-grid">
+ <div class="panel queue"><div class="panel-head"><div><h3>Order lifecycle</h3><p>Choose a row to inspect and execute the next operation.</p></div><span class="pill muted" id="queue-count"></span></div><div class="table-wrap"><table><thead><tr><th>Reservation</th><th>Resource</th><th>Status</th><th>Captured net</th></tr></thead><tbody id="queue-rows"></tbody></table></div></div>
+ <div class="panel detail" id="detail-overview"></div>
+ </div>
+ <div class="overview-grid lower"><div class="panel"><div class="panel-head"><div><h3>Payment reconciliation</h3><p>Simulated cash events, not revenue recognition.</p></div><button data-go="payments" class="text-btn">Ledger →</button></div><div id="recon"></div></div><div class="panel"><div class="panel-head"><div><h3>Operational exceptions</h3><p>Items requiring a next action.</p></div><span class="pill warn" id="exceptions-count"></span></div><div id="exceptions"></div></div></div>
+</section>
+<section id="view-bookings" class="view" hidden>
+ <div class="section-head"><div><p class="eyebrow ink">RESERVATIONS</p><h2>Order and booking management</h2></div></div>
+ <div class="filters"><label>Search<input id="search" placeholder="Reservation, guest or resource"></label><label>Status<select id="filter"><option value="">All statuses</option><option value="draft">Draft</option><option value="awaiting_deposit">Awaiting deposit</option><option value="awaiting_calendar">Calendar pending</option><option value="confirmed">Confirmed</option><option value="conflict">Conflict</option><option value="expired">Expired</option><option value="cancelled">Cancelled</option></select></label></div>
+ <div class="overview-grid"><div class="panel queue"><div class="panel-head"><h3>Bookings</h3><span id="booking-count" class="pill muted"></span></div><div class="table-wrap"><table><thead><tr><th>Reservation</th><th>Resource / time UTC</th><th>Status</th><th>Captured net</th></tr></thead><tbody id="booking-rows"></tbody></table></div></div><div class="panel detail" id="detail-bookings"></div></div>
+</section>
+<section id="view-calendar" class="view" hidden>
+ <div class="section-head"><div><p class="eyebrow ink">CAPACITY CONTROL</p><h2>Resource availability</h2><p>Confirmed and calendar-pending reservations hold capacity. Adjacent slots may coexist.</p></div><label>UTC date<input id="cal-date" type="date" value="2027-01-05"></label></div>
+ <div class="panel cal-panel"><div class="panel-head"><div><h3>Allocation board</h3><p id="cal-summary"></p></div><div class="legend"><span class="legend-confirmed"></span>Confirmed <span class="legend-held"></span>Held</div></div><div id="calendar-board"></div></div>
+ <div class="panel space-top"><div class="panel-head"><div><h3>Simulated calendar connector</h3><p>Calendar records are synchronized only after successful connector events.</p></div></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Resource</th><th>Starts UTC</th><th>Ends UTC</th></tr></thead><tbody id="calendar-rows"></tbody></table></div></div>
+</section>
+<section id="view-payments" class="view" hidden>
+ <div class="section-head"><div><p class="eyebrow ink">FINANCIAL CONTROL</p><h2>Payment ledger</h2><p>Integer-cent deposit, balance and refund journal; all events are simulated.</p></div><button id="export-csv" class="btn secondary">Export ledger CSV ↓</button></div>
+ <div id="payment-metrics" class="metrics"></div><div class="panel"><div class="panel-head"><div><h3>Append-only payment events</h3><p>Each captured or refunded amount is linked to its original reservation.</p></div></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Reservation</th><th>Type</th><th>Amount</th><th>Simulation time UTC</th></tr></thead><tbody id="ledger-rows"></tbody></table></div></div>
+</section>
+<section id="view-audit" class="view" hidden>
+ <div class="section-head"><div><p class="eyebrow ink">DELIVERY GOVERNANCE</p><h2>Event audit &amp; replay protection</h2><p>Inspect the event journal and replay the last interactive operation to verify idempotency.</p></div><button id="replay" class="btn secondary" disabled>Replay last event</button></div>
+ <div class="panel"><div class="panel-head"><div><h3>Event log</h3><p>Newest first. Rejected operations and duplicate replays do not change committed state.</p></div><span class="pill muted" id="event-count"></span></div><div id="audit-list"></div></div>
+</section>
+<footer><span>ReserveFlow · Independent engineering demonstration</span><span>Fictional sample data only · No external requests · No production payment processing</span></footer>
+</main>
+</div>
+<dialog id="create-dialog"><form id="create-form"><div class="dialog-head"><div><h2>New fictional reservation</h2><p>Enter non-sensitive synthetic details. Dates and times are UTC.</p></div><button type="button" id="close-dialog" aria-label="Close" class="icon-btn">×</button></div><div class="form-grid"><label>Guest name<input id="guest" required maxlength="80" value="Sample Guest"></label><label>Resource<select id="resource"><option>Studio A</option><option>Studio B</option><option>Workshop C</option></select></label><label>Start UTC<input id="start" required type="datetime-local" value="2027-01-05T16:00"></label><label>End UTC<input id="end" required type="datetime-local" value="2027-01-05T18:00"></label><label>Total (USD)<input id="total" type="number" required min="1" max="1000000" step=".01" value="1200"></label><label>Deposit %<input id="percent" type="number" required min="1" max="100" step=".01" value="50"></label></div><p id="form-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel-dialog" class="btn ghost">Cancel</button><button type="submit" class="btn primary">Create draft</button></div></form></dialog>
+<script src="engine.js"></script><script src="app.js"></script>
+</body>
+</html>

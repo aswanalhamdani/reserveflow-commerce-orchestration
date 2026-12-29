@@ -1,0 +1,12 @@
+{
+  "name": "reserveflow-commerce-orchestration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent, local reservation and payment state-machine demonstration.",
+  "scripts": {
+    "test": "node --test tests/engine.test.cjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=engine.js tests/engine.test.cjs",
+    "check": "node --check engine.js && node --check app.js"
+  },
+  "engines": { "node": ">=22" }
+}

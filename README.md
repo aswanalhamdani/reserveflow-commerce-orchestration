@@ -1,0 +1,38 @@
+# ReserveFlow
+## Reservation and payment orchestration workbench
+
+An independent, AI-assisted engineering demonstration for Aswan Alhamdani's portfolio. It models a reservation sale as one order with a configurable deposit (50% default), an exclusive resource allocation, calendar synchronization, a remaining balance, and explicit exception recovery. All people, resources and amounts are fictional; it never connects to a merchant, payment gateway or booking provider.
+
+### Try it
+Open `index.html` in Chromium or another modern browser. In Dreamweaver open the folder as a local site; HTML, CSS and JavaScript are separate editable files. No bundler, account, database or network is needed.
+
+1. Select **New reservation — complete lifecycle** and **Load / reset**.
+2. Issue the deposit invoice, simulate payment, then synchronize the calendar.
+3. Issue and settle the balance on the original order.
+4. Test competing reservations, a failed calendar connection, a late deposit and **Calendar timeout — refund review** using the scenario selector. Pending paid reservations expire at scheduled start if still unconfirmed; their allocation is released and captured funds are flagged for refund review.
+5. Review the payment ledger, availability, event audit and reconciliation data; download simulated evidence as JSON or CSV.
+
+You can create your own fictional reservation. A virtual UTC clock permits repeatable expiry tests. Reset restores the selected scenario. Data is in memory and disappears upon reload.
+
+### Verification
+- 51 automated state-machine tests, all passed locally (Node 24).
+- 100.00% engine line coverage, 90.55% branch coverage, 100.00% function coverage.
+- Desktop and 390px/320px mobile Chromium UI checks, including payment decline, duplicate replay, failed calendar retry, unpaid and calendar-pending expiry, conflict, signed refund CSV and both exports.
+- No external HTTP requests or browser console/page errors during the local integration tests.
+- CI configuration is included as a release candidate. Remote CI has not been executed.
+
+```sh
+npm test
+npm run coverage
+npm run check
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+python tests/browser_check.py
+```
+
+Use `CHROMIUM_EXECUTABLE` if you already have a compatible Chromium binary. Browser tests generate screenshots under `preview/`; optional `RESERVEFLOW_HTML` selects a standalone HTML build.
+
+See [architecture](docs/architecture.md) and [verification](docs/verification.md).
+
+### Boundaries
+This is a deterministic, single-session simulation—not a Shopify app, production reservation integration, actual accounting ledger, financial performance report, or proof of deployment. It has no real payment captures, emails, webhooks, calendar calls, persistent or multi-user locks, taxes, fees, partial-refund policies, secrets or APIs. It models full remaining refundable amounts and lets administrators resolve simulated events. Production would need authenticated provider events, durable transactions/unique constraints, reconciliation against external ledgers and operational monitoring. No client code or data is included.
