@@ -9,7 +9,7 @@
 | Chromium desktop | 1440px, tested full reservation lifecycle |
 | Chromium mobile | 390px and 320px, tested navigation and document overflow |
 | Network / console | Zero external HTTP requests; zero page or console errors during checks |
-| Remote CI | Configuration prepared only; not executed |
+| Remote CI | [Hosted GitHub Actions passed](https://github.com/aswanalhamdani/reserveflow-commerce-orchestration/actions/runs/52433420920) on Node.js 22 and 24 and Chromium; commit `45b9e375bc8486afb7b817f4c665abf8eb8ab835`. Nonblocking setup-python Node 20 deprecation warning. |
 
 Calendar-timeout regression: the scheduled-start boundary, successful retry before start, stale callback after the slot ends, unchanged confirmed bookings, and the dedicated timeout scenario all passed. Browser checks verify automatic expiry via the virtual clock, released capacity, cleared pending work, refund review, and simulated refund settlement.
 
