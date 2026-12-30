@@ -2,6 +2,7 @@
   "name": "reserveflow-commerce-orchestration",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Independent, local reservation and payment state-machine demonstration.",
   "scripts": {
     "test": "node --test tests/engine.test.cjs",

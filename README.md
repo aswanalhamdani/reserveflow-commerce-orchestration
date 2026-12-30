@@ -1,4 +1,7 @@
 # ReserveFlow
+
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+
 ## Reservation and payment orchestration workbench
 [Launch the live interactive demo](https://aswanalhamdani.github.io/reserveflow-commerce-orchestration/)
 
@@ -39,3 +42,7 @@ See [architecture](docs/architecture.md) and [verification](docs/verification.md
 
 ### Boundaries
 This is a deterministic, single-session simulation—not a Shopify app, production reservation integration, actual accounting ledger, financial performance report, or proof of deployment. It has no real payment captures, emails, webhooks, calendar calls, persistent or multi-user locks, taxes, fees, partial-refund policies, secrets or APIs. It models full remaining refundable amounts and lets administrators resolve simulated events. Production would need authenticated provider events, durable transactions/unique constraints, reconciliation against external ledgers and operational monitoring. No client code or data is included.
+
+## License
+
+Original code and documentation are covered by the [Aswan Alhamdani Visible Attribution License 1.0](LICENSE). Keep the linked credit visible in modified and hosted versions.
