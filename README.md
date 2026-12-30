@@ -1,6 +1,6 @@
 # ReserveFlow
 
-Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
 ## Reservation and payment orchestration workbench
 [Launch the live interactive demo](https://aswanalhamdani.github.io/reserveflow-commerce-orchestration/)
